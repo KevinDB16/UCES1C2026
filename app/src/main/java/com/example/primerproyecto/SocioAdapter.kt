@@ -1,18 +1,18 @@
 package com.example.primerproyecto
 
-
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 
-
 import androidx.recyclerview.widget.RecyclerView
+import com.example.primerproyecto.R
+import com.example.primerproyecto.Socio
 
 class SocioAdapter(
-    private val lista: MutableList<Socio>
-
+    private val lista: MutableList<Socio>,
+    private val helper: SQLiteHelper
 ): RecyclerView.Adapter<SocioAdapter.ViewHolder>() {
 
     class ViewHolder(
@@ -69,6 +69,8 @@ class SocioAdapter(
 
         holder.btnEliminar
             .setOnClickListener {
+
+                helper.eliminarSocio(socio.dni)
 
                 lista.removeAt(position)
 

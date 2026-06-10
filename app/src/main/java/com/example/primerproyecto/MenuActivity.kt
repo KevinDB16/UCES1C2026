@@ -1,6 +1,4 @@
 package com.example.primerproyecto
-
-import Socio
 import android.os.Bundle
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -13,7 +11,9 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import kotlin.toString
+import com.example.primerproyecto.R
+import com.example.primerproyecto.Socio
+
 
 class MenuActivity : AppCompatActivity() {
 
@@ -38,7 +38,9 @@ class MenuActivity : AppCompatActivity() {
                 R.id.rvSocios
             )
 
-        adapter = SocioAdapter(listaSocios)
+        adapter = SocioAdapter(listaSocios, helper)
+
+        listaSocios.addAll(helper.obtenerSocios())
 
         rvSocios.layoutManager = LinearLayoutManager(this)
 
